@@ -1,3 +1,5 @@
+
+/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -5,152 +7,362 @@
     font-family: Arial, sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #fff8f0;
     color: #333;
 }
 
-header {
-    background: #b94732;
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #b94732, #e87952);
     color: white;
     text-align: center;
-    padding: 30px;
+    padding: 30px 15px;
 }
 
-header h1 {
+.header h1 {
     font-size: 32px;
     margin-bottom: 10px;
 }
 
-nav {
-    background: #8e3023;
-    padding: 15px;
-    text-align: center;
+.header p {
+    font-size: 15px;
 }
 
-nav a {
+/* NAVBAR */
+.navbar {
+    background: #8e3023;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
     color: white;
     text-decoration: none;
-    margin: 0 15px;
     font-weight: bold;
+    transition: 0.3s;
 }
 
-nav a:hover {
+.nav-links a:hover {
     color: #ffd5a5;
 }
 
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
 .hero {
+    min-height: 430px;
+    padding: 80px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 90px 20px;
-    background: #f4d5bd;
+    background: linear-gradient(
+        135deg,
+        #f8d6bd,
+        #f5b99c,
+        #ffe7d5
+    );
+}
+
+.hero-content {
+    max-width: 700px;
+    animation: muncul 1s ease;
+}
+
+.hero-label {
+    color: #a83b2b;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .hero h2 {
-    font-size: 35px;
-    margin-bottom: 15px;
+    font-size: 42px;
+    color: #8e3023;
+    margin: 20px 0;
 }
 
 .hero p {
-    margin-bottom: 25px;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
 }
 
 .btn {
     display: inline-block;
     background: #b94732;
     color: white;
-    padding: 12px 25px;
+    padding: 14px 30px;
     text-decoration: none;
-    border-radius: 8px;
-}
-
-.menu {
-    padding: 50px 7%;
-    text-align: center;
-}
-
-.menu h2, .about h2 {
-    color: #a83b2b;
-    margin-bottom: 25px;
-}
-
-.search {
-    margin-bottom: 30px;
-}
-
-.search input {
-    width: 80%;
-    max-width: 400px;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    outline: none;
-}
-
-.menu-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 10px #00000015;
+    border-radius: 30px;
+    font-weight: bold;
     transition: 0.3s;
 }
 
+.btn:hover {
+    background: #8e3023;
+    transform: translateY(-3px);
+}
+
+/* MENU */
+.menu {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.section-title span,
+.about-content span {
+    color: #b94732;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-title h2,
+.about h2 {
+    font-size: 32px;
+    color: #a83b2b;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* SEARCH */
+.search {
+    margin: 25px auto;
+}
+
+.search input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px 20px;
+    border: 2px solid #edc5ad;
+    border-radius: 30px;
+    outline: none;
+    font-size: 15px;
+    background: white;
+}
+
+.search input:focus {
+    border-color: #b94732;
+    box-shadow: 0 0 8px #b9473240;
+}
+
+.menu-count {
+    margin: 15px 0 25px;
+    color: #777;
+    font-size: 14px;
+}
+
+/* MENU CONTAINER */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+    animation: muncul 0.5s ease;
+}
+
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px #00000020;
 }
 
 .card img {
     width: 100%;
-    height: 180px;
+    height: 190px;
     object-fit: cover;
+    display: block;
+    background: #f5e5d9;
 }
 
 .card h3 {
-    padding: 12px 8px 5px;
+    color: #8e3023;
+    font-size: 17px;
+    padding: 15px 8px 5px;
 }
 
 .card p {
     color: #b94732;
     font-weight: bold;
-    padding: 8px;
+    padding: 10px 8px 18px;
 }
 
+/* ABOUT */
 .about {
-    text-align: center;
     background: #f4d5bd;
-    padding: 45px 20px;
-    line-height: 1.8;
+    padding: 65px 20px;
+    text-align: center;
 }
 
+.about-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.about p {
+    line-height: 1.9;
+    margin-top: 15px;
+    color: #55443d;
+}
+
+/* FOOTER */
 footer {
     background: #8e3023;
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 30px 15px;
 }
 
+footer h3 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+.copyright {
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* ANIMATION */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
 @media (max-width: 900px) {
     .menu-container {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .hero h2 {
+        font-size: 34px;
+    }
 }
 
-@media (max-width: 500px) {
-    .menu-container {
-        grid-template-columns: 1fr;
+/* HP */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 25px;
     }
 
-    nav a {
-        margin: 0 7px;
-        font-size: 14px;
+    .navbar {
+        justify-content: flex-end;
+        padding: 10px 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #8e3023;
+        flex-direction: column;
+        text-align: center;
+        gap: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 15px;
+        border-top: 1px solid #ffffff20;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 60px 20px;
     }
 
     .hero h2 {
-        font-size: 25px;
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .menu {
+        padding: 45px 5%;
+    }
+
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card img {
+        height: 135px;
+    }
+
+    .card h3 {
+        font-size: 14px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .section-title h2,
+    .about h2 {
+        font-size: 26px;
+    }
+}
+
+/* HP KECIL */
+@media (max-width: 350px) {
+    .menu-container {
+        grid-template-columns: 1fr;
     }
 }
