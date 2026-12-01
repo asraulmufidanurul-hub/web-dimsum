@@ -1,7 +1,7 @@
+
 const menus = [
-    "dimsum mentai(1).jpg",
-    "dimsum mentai",
     "Dimsum Mentai",
+    "Dimsum Ayam",
     "Dimsum Keju",
     "Dimsum Mozarella",
     "Dimsum Jamur",
@@ -41,15 +41,18 @@ function tampilkanMenu(data) {
         return;
     }
 
-    data.forEach((nama, index) => {
+    data.forEach((nama) => {
         const nomor = menus.indexOf(nama) + 1;
 
         const card = document.createElement("div");
         card.className = "card";
 
         const gambar = document.createElement("img");
-        gambar.src = 'Image/foto${nomor}.jpg';
+
+        // Memanggil gambar dari folder Image
+        gambar.src = `./Image/foto${nomor}.jpg`;
         gambar.alt = nama;
+
         gambar.onerror = function () {
             this.alt = "Foto belum tersedia";
         };
@@ -59,7 +62,7 @@ function tampilkanMenu(data) {
 
         const harga = document.createElement("p");
         harga.textContent = "Rp " +
-            (10000 + index * 1000).toLocaleString("id-ID");
+            (10000 + nomor * 1000).toLocaleString("id-ID");
 
         card.appendChild(gambar);
         card.appendChild(judul);
